@@ -1,8 +1,13 @@
 [
  {
   "y": 2026,
-  "c": "Han Y, Kim HH+. A non-viral path to efficient and safe prime editing in vivo. Nat. Nanotechnol. 2026.",
+  "c": "Han Y, Kim HH+. A non-viral path to efficient and safe prime editing in vivo. Nat. Nanotechnol. 2026; 21(7):914-915.",
   "doi": "10.1038/s41565-026-02205-1"
+ },
+ {
+  "y": 2026,
+  "c": "Jung Y*, Yu G*, Oh H-C, Lee J-H, Jeon E, Bae J, Sim T, Kim HH+. Comprehensive resistance profiling of CML-associated ABL1 variants against five tyrosine-kinase inhibitors using prime editing. Nat. Biomed. Eng. 2026; 10(7):1392-1409.",
+  "doi": "10.1038/s41551-025-01531-4"
  },
  {
   "y": 2026,
@@ -16,18 +21,18 @@
  },
  {
   "y": 2026,
-  "c": "Oh H-C*, Kim HH+. A comprehensive functional atlas of ALK kinase-domain variants reveals the resistance landscape to ALK inhibitors. Genome Biol. 2026.",
+  "c": "Oh H-C*, Kim HH+. A comprehensive functional atlas of ALK kinase-domain variants reveals the resistance landscape to ALK inhibitors. Genome Biol. 2026; 27(1):72.",
   "doi": "10.1186/s13059-026-03977-4"
+ },
+ {
+  "y": 2026,
+  "c": "Yeo JH*, Lee S, Kim S, Min JG, Gopalappa R, Oh HC, Kim HK, Nam EJ, Kim HH+. High-throughput evaluation of in vitro CRISPR activities enables optimized large-scale multiplex enrichment of rare variants. Nat. Biomed. Eng. 2026; 10(7):1410-1430.",
+  "doi": "10.1038/s41551-025-01535-0"
  },
  {
   "y": 2025,
   "c": "Jo DH*, Jang H*, Cho CS, Lee SJ, Heo JH, Kim JA, Kim SJ, Ryu W, Park C-W, Kang B-C, Gee HY, Sung YH+, Kim HH+, Kim JH+. Intravitreal adenine base editing of RS1 improves vision in a preclinical mouse model of retinoschisis. Mol Ther. 2025; 33(8):3955-3967.",
   "doi": "10.1016/j.ymthe.2025.04.021"
- },
- {
-  "y": 2025,
-  "c": "Jung Y*, Yu G*, Oh H-C, Lee J-H, Jeon E, Bae J, Sim T, Kim HH+. Comprehensive resistance profiling of CML-associated ABL1 variants against five tyrosine-kinase inhibitors using prime editing. Nat. Biomed. Eng. 2025; 10(7):1392-1409.",
-  "doi": "10.1038/s41551-025-01531-4"
  },
  {
   "y": 2025,
@@ -53,11 +58,6 @@
   "y": 2025,
   "c": "Wu J*, Jang H*, Kwak H, Son M, Jiang W, Hwang H-Y, Jo DH, Kim D, Kim HH+, Kim JH+. Engineered virus-like particle-assembled Vegfa-targeting Cas9 ribonucleoprotein treatment alleviates neovascularization in wet age-related macular degeneration. Genome Biol. 2025; 26(1):346.",
   "doi": "10.1186/s13059-025-03774-5"
- },
- {
-  "y": 2025,
-  "c": "Yeo JH*, Lee S, Kim S, Min JG, Gopalappa R, Oh HC, Kim HK, Nam EJ, Kim HH+. High-throughput evaluation of in vitro CRISPR activities enables optimized large-scale multiplex enrichment of rare variants. Nat. Biomed. Eng. 2025; 10(7):1410-1430.",
-  "doi": "10.1038/s41551-025-01535-0"
  },
  {
   "y": 2024,
@@ -199,6 +199,10 @@
  },
  {
   "y": 2017,
+  "c": "Chandrasekaran AP, Suresh B, Kim HH, Kim KS, Ramakrishna S. Fate Determination of Stem Cells by Deubiquitinating Enzymes. Stem Cells. 2017; 35(1):9-16."
+ },
+ {
+  "y": 2017,
   "c": "Cho B, Cho HM, Jo Y, Kim HD, Song M, Moon C, Kim H, Kim K, Sesaki H, Rhyu IJ, Kim H, Sun W. Constriction of the mitochondrial inner compartment is a priming event for mitochondrial division. Nat Commun. 2017; 8:15754."
  },
  {
@@ -223,10 +227,6 @@
  },
  {
   "y": 2016,
-  "c": "Chandrasekaran AP, Suresh B, Kim HH, Kim KS, Ramakrishna S. Fate Determination of Stem Cells by Deubiquitinating Enzymes. Stem Cells. 2016; 35(1):9-16."
- },
- {
-  "y": 2016,
   "c": "Cho SR, Suh H, Yu JH, Kim H, Seo JH, Seo CH. Astroglial Activation by an Enriched Environment after Transplantation of Mesenchymal Stem Cells Enhances Angiogenesis after Hypoxic-Ischemic Brain Injury. Int J Mol Sci. 2016; 17(9):1550."
  },
  {
@@ -236,6 +236,10 @@
  {
   "y": 2016,
   "c": "Kim H+. Heroes of peer review: Hyongbum (Henry) Kim. Genome Biol. 2016; 17(1):200."
+ },
+ {
+  "y": 2016,
+  "c": "Kim MS, Yu JH, Kim CH, Choi JY, Seo JH, Lee MY, Yi CH, Choi TH, Ryu YH, Lee JE, Lee BH, Kim H, Cho SR. Environmental enrichment enhances synaptic plasticity by internalization of striatal dopamine transporters. J Cereb Blood Flow Metab. 2016; 36(12):2122-2133"
  },
  {
   "y": 2016,
@@ -276,10 +280,6 @@
  {
   "y": 2015,
   "c": "Kim H*, Han JW, Lee JY, Choi YJ, Sohn YD, Song M, Yoon YS. Diabetic mesenchymal stem cells are ineffective for improving limb ischemia due to their impaired angiogenic capability. Cell Transplant. 2015; 24(8):1571-84."
- },
- {
-  "y": 2015,
-  "c": "Kim MS, Yu JH, Kim CH, Choi JY, Seo JH, Lee MY, Yi CH, Choi TH, Ryu YH, Lee JE, Lee BH, Kim H, Cho SR. Environmental enrichment enhances synaptic plasticity by internalization of striatal dopamine transporters. J Cereb Blood Flow Metab. 2015; 36(12):2122-2133"
  },
  {
   "y": 2015,

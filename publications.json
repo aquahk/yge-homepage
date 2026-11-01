@@ -3,6 +3,9 @@
   "y": 2026,
   "t": "A comprehensive functional atlas of ALK kinase-domain variants reveals the resistance landscape to ALK inhibitors",
   "j": "Genome Biology",
+  "v": "27",
+  "i": "1",
+  "p": "72",
   "doi": "10.1186/s13059-026-03977-4",
   "au": "[Oh H-C]*, [Kim HH]+"
  },
@@ -17,9 +20,32 @@
   "y": 2026,
   "t": "A non-viral path to efficient and safe prime editing in vivo",
   "j": "Nature Nanotechnology",
+  "v": "21",
+  "i": "7",
+  "p": "914-915",
   "doi": "10.1038/s41565-026-02205-1",
   "au": "[Han Y], [Kim HH]+",
   "nv": 1
+ },
+ {
+  "y": 2026,
+  "t": "Comprehensive resistance profiling of CML-associated ABL1 variants against five tyrosine-kinase inhibitors using prime editing",
+  "j": "Nature Biomedical Engineering",
+  "v": "10",
+  "i": "7",
+  "p": "1392-1409",
+  "doi": "10.1038/s41551-025-01531-4",
+  "au": "[Jung Y]*, [Yu G]*, [Oh H-C], Lee J-H, Jeon E, Bae J, Sim T, [Kim HH]+"
+ },
+ {
+  "y": 2026,
+  "t": "High-throughput evaluation of in vitro CRISPR activities enables optimized large-scale multiplex enrichment of rare variants",
+  "j": "Nature Biomedical Engineering",
+  "v": "10",
+  "i": "7",
+  "p": "1410-1430",
+  "doi": "10.1038/s41551-025-01535-0",
+  "au": "[Yeo JH]*, [Lee S], [Kim S], [Min JG], [Gopalappa R], [Oh HC], [Kim HK], Nam EJ, [Kim HH]+"
  },
  {
   "y": 2026,
@@ -70,26 +96,6 @@
   "p": "3955-3967",
   "doi": "10.1016/j.ymthe.2025.04.021",
   "au": "Jo DH*, [Jang H]*, Cho CS, Lee SJ, Heo JH, [Kim JA], [Kim SJ], Ryu W, Park C-W, Kang B-C, Gee HY, Sung YH+, [Kim HH]+, Kim JH+"
- },
- {
-  "y": 2025,
-  "t": "Comprehensive resistance profiling of CML-associated ABL1 variants against five tyrosine-kinase inhibitors using prime editing",
-  "j": "Nature Biomedical Engineering",
-  "v": "10",
-  "i": "7",
-  "p": "1392-1409",
-  "doi": "10.1038/s41551-025-01531-4",
-  "au": "[Jung Y]*, [Yu G]*, [Oh H-C], Lee J-H, Jeon E, Bae J, Sim T, [Kim HH]+"
- },
- {
-  "y": 2025,
-  "t": "High-throughput evaluation of in vitro CRISPR activities enables optimized large-scale multiplex enrichment of rare variants",
-  "j": "Nature Biomedical Engineering",
-  "v": "10",
-  "i": "7",
-  "p": "1410-1430",
-  "doi": "10.1038/s41551-025-01535-0",
-  "au": "[Yeo JH]*, [Lee S], [Kim S], [Min JG], [Gopalappa R], [Oh HC], [Kim HK], Nam EJ, [Kim HH]+"
  },
  {
   "y": 2025,
