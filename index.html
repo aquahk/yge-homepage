@@ -913,13 +913,15 @@
       var r=cv.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
       cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
     }
-    var SPIN=0.00011;                      /* one third of the previous 0.00033 */
+    var SPIN=-0.00011;                     /* one third of the previous 0.00033; negative = spins the other way */
     var OFF=2.4435;                        /* 140 deg between the two backbones: the narrower
                                               gap reads as the minor groove, the ~220 deg gap as
                                               the major groove - a gentler contrast than 120/240 */
     var BPT=10.5;                          /* base pairs per turn in B-DNA */
     var RB=1, RS=0.64;                     /* phosphate radius ~9 A, sugar C1' ~5.8 A from the axis */
     var PUR=0.56;                          /* purine (two rings) takes the longer share of a pair */
+    var SEQ=[], COMP={a:'t',t:'a',g:'c',c:'g'};   /* random sequence, new on every page load */
+    function base(i){ while(SEQ.length<=i) SEQ.push('atgc'.charAt(Math.random()*4|0)); return SEQ[i]; }
     function fade(f){var e=0.16;return Math.max(0,Math.min(1,Math.min(f,1-f)/e));}
     function draw(t){
       readPal(); ctx.clearRect(0,0,W,H);
@@ -929,7 +931,6 @@
          hence x = cx - sin; depth 0 = back, 1 = front */
       function X(ph,r){return cx-Math.sin(ph)*amp*r;}
       function D(ph,r){return (Math.cos(ph)*r+1)/2;}
-      var P=[['a','t'],['g','c'],['t','a'],['c','g']];
       var q=[],i,f,y,ph,ph2,fa,px1=0,px2=0,py=0,p,s,zc,k,sx1,sx2,m1,m2,hb,pur1;
       for(i=0;i<=N;i++){                   /* sugar-phosphate backbone ribbons */
         f=i/N; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF;
@@ -943,7 +944,7 @@
       for(i=0;i<=BP;i++){                  /* nucleotides: phosphate, sugar ring, paired bases */
         f=i/BP; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF; fa=fade(f);
         if(fa<=0.02) continue;
-        p=P[i%4]; pur1=(p[0]==='a'||p[0]==='g');
+        p=base(i); p=[p,COMP[p]]; pur1=(p[0]==='a'||p[0]==='g');
         sx1=X(ph,RS); sx2=X(ph2,RS);
         for(k=0;k<2;k++){
           var pp=k?ph2:ph, sx=k?sx2:sx1;
