@@ -920,8 +920,8 @@
     var BPT=10.5;                          /* base pairs per turn in B-DNA */
     var RB=1, RS=0.64;                     /* phosphate radius ~9 A, sugar C1' ~5.8 A from the axis */
     var PUR=0.56;                          /* purine (two rings) takes the longer share of a pair */
-    var SEQ=[], COMP={a:'t',t:'a',g:'c',c:'g'};   /* random sequence, new on every page load */
-    function base(i){ while(SEQ.length<=i) SEQ.push('atgc'.charAt(Math.random()*4|0)); return SEQ[i]; }
+    var SEQ='agtcatgctagcttataggctacgtagctagtcatgctaggctatcgatcgtctcacgtgtgta', COMP={a:'t',t:'a',g:'c',c:'g'};
+    function base(i){ return SEQ.charAt(((i-1)%SEQ.length+SEQ.length)%SEQ.length); }   /* read from the top; i=0 sits in the fade */
     function fade(f){var e=0.16;return Math.max(0,Math.min(1,Math.min(f,1-f)/e));}
     function draw(t){
       readPal(); ctx.clearRect(0,0,W,H);
