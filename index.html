@@ -25,7 +25,7 @@
     --bg:#fbfbfd;--surface:#f3f4f8;--surface-2:#eceef4;--fg:#14161e;--muted:#5a5f71;
     --line:#e1e3ec;--accent:#0b7d73;--accent-ink:#086258;--accent-soft:rgba(11,125,115,.10);
     --blue-ink:#2a52c9;--plum-ink:#8e3473;
-    --award:#b7791f;--base-a:#2f8f4e;--base-t:#c0392b;--base-g:#1f6feb;--base-c:#b7791f;--maxw:1060px;
+    --award:#b7791f;--base-a:#2f8f4e;--base-t:#c0392b;--base-g:#1f6feb;--base-c:#b7791f;--bb-front:#5b6472;--bb-back:#9aa3af;--maxw:1060px;
     --f-display:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Arial,sans-serif;
     --f-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Arial,sans-serif;
     --f-mono:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Arial,sans-serif;
@@ -34,12 +34,12 @@
     --bg:#0b0d14;--surface:#141722;--surface-2:#1b1f2d;--fg:#eceef6;--muted:#99a0b4;--line:#262b3b;
     --accent:#2dd4bf;--accent-ink:#5eead4;--accent-soft:rgba(45,212,191,.12);--award:#e0a44a;
     --blue-ink:#7fa6ff;--plum-ink:#e58fcb;
-    --base-a:#4ade80;--base-t:#f87171;--base-g:#60a5fa;--base-c:#fbbf24;color-scheme:dark;}}
+    --base-a:#4ade80;--base-t:#f87171;--base-g:#60a5fa;--base-c:#fbbf24;--bb-front:#cbd5e1;--bb-back:#64748b;color-scheme:dark;}}
   :root[data-theme="dark"]{
     --bg:#0b0d14;--surface:#141722;--surface-2:#1b1f2d;--fg:#eceef6;--muted:#99a0b4;--line:#262b3b;
     --accent:#2dd4bf;--accent-ink:#5eead4;--accent-soft:rgba(45,212,191,.12);--award:#e0a44a;
     --blue-ink:#7fa6ff;--plum-ink:#e58fcb;
-    --base-a:#4ade80;--base-t:#f87171;--base-g:#60a5fa;--base-c:#fbbf24;color-scheme:dark;}
+    --base-a:#4ade80;--base-t:#f87171;--base-g:#60a5fa;--base-c:#fbbf24;--bb-front:#cbd5e1;--bb-back:#64748b;color-scheme:dark;}
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:50}
@@ -907,13 +907,13 @@
     var reduce=matchMedia('(prefers-reduced-motion:reduce)');
     function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#2dd4bf';}
     var pal;
-    function readPal(){pal={a:css('--base-a'),t:css('--base-t'),g:css('--base-g'),c:css('--base-c'),ac:css('--accent'),ai:css('--accent-ink')};}
+    function readPal(){pal={a:css('--base-a'),t:css('--base-t'),g:css('--base-g'),c:css('--base-c'),ac:css('--accent'),ai:css('--accent-ink'),bf:css('--bb-front'),bb:css('--bb-back')};}
     function resize(){
       dpr=Math.min(2,window.devicePixelRatio||1);
       var r=cv.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
       cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
     }
-    var SPIN=-0.00011;                     /* one third of the previous 0.00033; negative = spins the other way */
+    var SPIN=-TAU/120000;                  /* one full turn every 2 minutes; negative = spins the other way */
     var OFF=2.4435;                        /* 140 deg between the two backbones: the narrower
                                               gap reads as the minor groove, the ~220 deg gap as
                                               the major groove - a gentler contrast than 120/240 */
@@ -932,14 +932,19 @@
       function X(ph,r){return cx-Math.sin(ph)*amp*r;}
       function D(ph,r){return (Math.cos(ph)*r+1)/2;}
       var q=[],i,f,y,ph,ph2,fa,px1=0,px2=0,py=0,p,s,zc,k,sx1,sx2,m1,m2,hb,pur1;
-      for(i=0;i<=N;i++){                   /* sugar-phosphate backbone ribbons */
-        f=i/N; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF;
-        var x1=X(ph,RB), x2=X(ph2,RB); fa=fade(f);
-        if(i&&fa>0.01){
-          q.push({k:0,z:D(ph,RB),a:fa,x0:px1,y0:py,x1:x1,y1:y,w:1.0+3.0*D(ph,RB)});
-          q.push({k:0,z:D(ph2,RB),a:fa,x0:px2,y0:py,x1:x2,y1:y,w:1.0+3.0*D(ph2,RB)});
+      /* sugar-phosphate backbones as twisted ribbons lying on the helix cylinder: the band's
+         width runs across the strand within the cylinder surface, so it shows full width where
+         it faces the viewer and turns edge-on (thin) at the sides */
+      var RK=amp*RB*turns*TAU/H, BN=Math.sqrt(1+RK*RK), HW=3.6, prv=[null,null];
+      for(i=0;i<=N;i++){
+        f=i/N; y=f*H; ph=f*turns*TAU+t*SPIN; fa=fade(f);
+        for(k=0;k<2;k++){
+          var bp=k?ph+OFF:ph, co=Math.cos(bp), xc=X(bp,RB), hw=HW*(0.7+0.3*D(bp,RB)),   /* back of the helix ~70% wide */
+              bx=co/BN*hw, by=RK/BN*hw,
+              e={xa:xc-bx,ya:y-by,xb:xc+bx,yb:y+by};
+          if(i&&fa>0.01) q.push({k:0,z:D(bp,RB),a:fa,o:co>0,p0:prv[k],p1:e});
+          prv[k]=e;
         }
-        px1=x1; px2=x2; py=y;
       }
       for(i=0;i<=BP;i++){                  /* nucleotides: phosphate, sugar ring, paired bases */
         f=i/BP; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF; fa=fade(f);
@@ -948,7 +953,7 @@
         sx1=X(ph,RS); sx2=X(ph2,RS);
         for(k=0;k<2;k++){
           var pp=k?ph2:ph, sx=k?sx2:sx1;
-          q.push({k:4,z:D(pp,RB)+0.001,a:fa,x1:X(pp,RB),y1:y,r:1.6+2.4*D(pp,RB)});          /* phosphate */
+          q.push({k:4,z:D(pp,RB)+0.001,a:fa,x1:X(pp,RB),y1:y,r:1.0+1.5*D(pp,RB)});          /* phosphate */
           q.push({k:5,z:(D(pp,RB)+D(pp,RS))/2,a:fa,x0:X(pp,RB),y0:y,x1:sx,y1:y,w:0.8+1.4*D(pp,RS)}); /* C4'-C5' link */
           q.push({k:3,z:D(pp,RS)+0.002,a:fa,x1:sx,y1:y,r:2.2+2.6*D(pp,RS),rot:pp});      /* deoxyribose */
         }
@@ -964,31 +969,32 @@
       ctx.lineCap='round'; ctx.lineJoin='round';
       for(i=0;i<q.length;i++){
         s=q[i];
-        if(s.k===0){                       /* backbone ribbon */
-          ctx.strokeStyle=pal.ai;
-          if(s.z>0.68){ ctx.globalAlpha=s.a*0.06; ctx.lineWidth=s.w*3.4;
-            ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke(); }
-          ctx.globalAlpha=s.a*(0.08+0.80*s.z); ctx.lineWidth=s.w;
-          ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke();
+        if(s.k===0){                       /* backbone band: outer face in front, inner face behind */
+          ctx.globalAlpha=s.a*(s.o?(0.22+0.62*s.z):(0.10+0.26*s.z)); ctx.fillStyle=s.o?pal.bf:pal.bb;
+          ctx.beginPath(); ctx.moveTo(s.p0.xa,s.p0.ya); ctx.lineTo(s.p1.xa,s.p1.ya);
+          ctx.lineTo(s.p1.xb,s.p1.yb); ctx.lineTo(s.p0.xb,s.p0.yb); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha=s.a*(0.12+0.70*s.z); ctx.strokeStyle=pal.bf; ctx.lineWidth=0.7;
+          ctx.beginPath(); ctx.moveTo(s.p0.xa,s.p0.ya); ctx.lineTo(s.p1.xa,s.p1.ya);
+          ctx.moveTo(s.p0.xb,s.p0.yb); ctx.lineTo(s.p1.xb,s.p1.yb); ctx.stroke();
         }else if(s.k===1){                 /* base slab, seen edge-on */
           ctx.globalAlpha=s.a*0.85; ctx.strokeStyle=s.c; ctx.lineWidth=s.w;
           ctx.beginPath(); ctx.moveTo(s.x0,s.y1); ctx.lineTo(s.x1,s.y1); ctx.stroke();
         }else if(s.k===2){                 /* hydrogen bonds */
-          ctx.globalAlpha=s.a*0.7; ctx.strokeStyle=pal.ai; ctx.lineWidth=0.8; ctx.setLineDash([1.2,1.6]);
+          ctx.globalAlpha=s.a*0.7; ctx.strokeStyle=pal.bf; ctx.lineWidth=0.8; ctx.setLineDash([1.2,1.6]);
           for(k=0;k<s.n;k++){ var dy=(k-(s.n-1)/2)*1.7;
             ctx.beginPath(); ctx.moveTo(s.x0,s.y1+dy); ctx.lineTo(s.x1,s.y1+dy); ctx.stroke(); }
           ctx.setLineDash([]);
         }else if(s.k===3){                 /* deoxyribose: small pentagon */
-          ctx.globalAlpha=s.a*(0.25+0.70*s.z); ctx.strokeStyle=pal.ai; ctx.lineWidth=1.1;
+          ctx.globalAlpha=s.a*(0.25+0.70*s.z); ctx.strokeStyle=pal.bf; ctx.lineWidth=1.1;
           ctx.beginPath();
           for(k=0;k<5;k++){ var an=s.rot+k*TAU/5;
             ctx[k?'lineTo':'moveTo'](s.x1+Math.cos(an)*s.r, s.y1+Math.sin(an)*s.r*0.62); }
           ctx.closePath(); ctx.stroke();
         }else if(s.k===4){                 /* phosphate */
-          ctx.globalAlpha=s.a*(0.30+0.65*s.z); ctx.fillStyle=pal.ac;
+          ctx.globalAlpha=s.a*(0.30+0.65*s.z); ctx.fillStyle=pal.bf;
           ctx.beginPath(); ctx.arc(s.x1,s.y1,s.r,0,TAU); ctx.fill();
         }else{                             /* phosphate-to-sugar link */
-          ctx.globalAlpha=s.a*(0.15+0.60*s.z); ctx.strokeStyle=pal.ai; ctx.lineWidth=s.w;
+          ctx.globalAlpha=s.a*(0.15+0.60*s.z); ctx.strokeStyle=pal.bf; ctx.lineWidth=s.w;
           ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke();
         }
       }
