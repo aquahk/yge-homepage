@@ -899,7 +899,8 @@
     function fb(){var r=document.createRange(),s=document.createElement('span');s.textContent=t;b.parentNode.insertBefore(s,b);r.selectNode(s);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{ok();}catch(e){}setTimeout(function(){sel.removeAllRanges();s.remove();},200);}
   });});
 
-  /* Animated DNA double helix in the hero — depth-sorted ribbons, paired bases, slow drift */
+  /* Animated right-handed B-DNA in the hero — sugar-phosphate backbones (phosphate beads,
+     deoxyribose rings), purine/pyrimidine pairs with 2 (A-T) or 3 (G-C) H-bonds, slow drift */
   (function(){
     var cv=document.getElementById('dna'); if(!cv||!cv.getContext) return;
     var ctx=cv.getContext('2d'), W=0,H=0,dpr=1, raf=0, TAU=Math.PI*2;
@@ -917,52 +918,76 @@
                                               gap reads as the minor groove, the ~220 deg gap as
                                               the major groove - a gentler contrast than 120/240 */
     var BPT=10.5;                          /* base pairs per turn in B-DNA */
+    var RB=1, RS=0.64;                     /* phosphate radius ~9 A, sugar C1' ~5.8 A from the axis */
+    var PUR=0.56;                          /* purine (two rings) takes the longer share of a pair */
     function fade(f){var e=0.16;return Math.max(0,Math.min(1,Math.min(f,1-f)/e));}
     function draw(t){
       readPal(); ctx.clearRect(0,0,W,H);
       var cx=W*0.46, amp=Math.min(W*0.28,118), turns=Math.max(2,H/250);
       var N=Math.max(140,Math.min(300,Math.round(H/3))), BP=Math.max(8,Math.round(turns*BPT));
-      var P=[[pal.a,pal.t],[pal.g,pal.c],[pal.t,pal.a],[pal.c,pal.g]];
-      var q=[],i,f,y,ph,x1,x2,d1,d2,fa,px1=0,px2=0,py=0,p,s,gr,zc;
-      for(i=0;i<=N;i++){
-        f=i/N; y=f*H; ph=f*turns*TAU+t*SPIN;
-        x1=cx+Math.sin(ph)*amp;     d1=(Math.cos(ph)+1)/2;
-        x2=cx+Math.sin(ph+OFF)*amp; d2=(Math.cos(ph+OFF)+1)/2;
-        fa=fade(f);
+      /* right-handed (B-DNA): going up the axis the front strand turns to the viewer's right,
+         hence x = cx - sin; depth 0 = back, 1 = front */
+      function X(ph,r){return cx-Math.sin(ph)*amp*r;}
+      function D(ph,r){return (Math.cos(ph)*r+1)/2;}
+      var P=[['a','t'],['g','c'],['t','a'],['c','g']];
+      var q=[],i,f,y,ph,ph2,fa,px1=0,px2=0,py=0,p,s,zc,k,sx1,sx2,m1,m2,hb,pur1;
+      for(i=0;i<=N;i++){                   /* sugar-phosphate backbone ribbons */
+        f=i/N; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF;
+        var x1=X(ph,RB), x2=X(ph2,RB); fa=fade(f);
         if(i&&fa>0.01){
-          q.push({k:0,z:d1,a:fa,x0:px1,y0:py,x1:x1,y1:y,c:pal.ai,w:1.1+4.2*d1});
-          q.push({k:0,z:d2,a:fa,x0:px2,y0:py,x1:x2,y1:y,c:pal.ai,w:1.1+4.2*d2});
+          q.push({k:0,z:D(ph,RB),a:fa,x0:px1,y0:py,x1:x1,y1:y,w:1.0+3.0*D(ph,RB)});
+          q.push({k:0,z:D(ph2,RB),a:fa,x0:px2,y0:py,x1:x2,y1:y,w:1.0+3.0*D(ph2,RB)});
         }
         px1=x1; px2=x2; py=y;
       }
-      for(i=0;i<=BP;i++){
-        f=i/BP; y=f*H; ph=f*turns*TAU+t*SPIN; fa=fade(f);
+      for(i=0;i<=BP;i++){                  /* nucleotides: phosphate, sugar ring, paired bases */
+        f=i/BP; y=f*H; ph=f*turns*TAU+t*SPIN; ph2=ph+OFF; fa=fade(f);
         if(fa<=0.02) continue;
-        x1=cx+Math.sin(ph)*amp;     d1=(Math.cos(ph)+1)/2;
-        x2=cx+Math.sin(ph+OFF)*amp; d2=(Math.cos(ph+OFF)+1)/2;
-        p=P[i%4]; zc=(d1+d2)/2;
-        q.push({k:1,z:zc,a:fa*(0.30+0.70*zc),x0:x1,y0:y,x1:x2,y1:y,c0:p[0],c1:p[1],
-                w:(i%2)?2.7:2.0});        /* G-C has three H-bonds, A-T two */
-        q.push({k:2,z:d1,a:fa,x1:x1,y1:y,c:p[0],r:1.5+2.3*d1});
-        q.push({k:2,z:d2,a:fa,x1:x2,y1:y,c:p[1],r:1.5+2.3*d2});
+        p=P[i%4]; pur1=(p[0]==='a'||p[0]==='g');
+        sx1=X(ph,RS); sx2=X(ph2,RS);
+        for(k=0;k<2;k++){
+          var pp=k?ph2:ph, sx=k?sx2:sx1;
+          q.push({k:4,z:D(pp,RB)+0.001,a:fa,x1:X(pp,RB),y1:y,r:1.6+2.4*D(pp,RB)});          /* phosphate */
+          q.push({k:5,z:(D(pp,RB)+D(pp,RS))/2,a:fa,x0:X(pp,RB),y0:y,x1:sx,y1:y,w:0.8+1.4*D(pp,RS)}); /* C4'-C5' link */
+          q.push({k:3,z:D(pp,RS)+0.002,a:fa,x1:sx,y1:y,r:2.2+2.6*D(pp,RS),rot:pp});      /* deoxyribose */
+        }
+        /* bases meet at the H-bond plane: purine side longer; A-T 2 H-bonds, G-C 3 */
+        var sp=pur1?PUR:1-PUR, len=sx2-sx1, gap=Math.max(2.2,Math.abs(len)*0.08)*(len<0?-1:1);
+        m1=sx1+len*sp-gap/2; m2=sx1+len*sp+gap/2; hb=(p[0]==='g'||p[0]==='c')?3:2;
+        zc=(D(ph,RS)+D(ph2,RS))/2;
+        q.push({k:1,z:zc,a:fa*(0.35+0.65*zc),x0:sx1,x1:m1,y1:y,c:pal[p[0]],w:(pur1?3.2:2.5)*(0.7+0.6*zc)});
+        q.push({k:1,z:zc,a:fa*(0.35+0.65*zc),x0:sx2,x1:m2,y1:y,c:pal[p[1]],w:(pur1?2.5:3.2)*(0.7+0.6*zc)});
+        q.push({k:2,z:zc+0.001,a:fa*(0.35+0.65*zc),x0:m1,x1:m2,y1:y,n:hb});
       }
       q.sort(function(m,n){return m.z-n.z;});
       ctx.lineCap='round'; ctx.lineJoin='round';
       for(i=0;i<q.length;i++){
         s=q[i];
-        if(s.k===2){
-          ctx.globalAlpha=s.a*(0.26+0.60*s.z); ctx.fillStyle=s.c;
-          ctx.beginPath(); ctx.arc(s.x1,s.y1,s.r,0,TAU); ctx.fill();
-        }else if(s.k===1){
-          gr=ctx.createLinearGradient(s.x0,s.y0,s.x1,s.y1);
-          gr.addColorStop(0,s.c0); gr.addColorStop(1,s.c1);
-          ctx.globalAlpha=s.a*0.46; ctx.strokeStyle=gr; ctx.lineWidth=s.w;
-          ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke();
-        }else{
-          ctx.strokeStyle=s.c;
+        if(s.k===0){                       /* backbone ribbon */
+          ctx.strokeStyle=pal.ai;
           if(s.z>0.68){ ctx.globalAlpha=s.a*0.06; ctx.lineWidth=s.w*3.4;
             ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke(); }
-          ctx.globalAlpha=s.a*(0.08+0.84*s.z); ctx.lineWidth=s.w;
+          ctx.globalAlpha=s.a*(0.08+0.80*s.z); ctx.lineWidth=s.w;
+          ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke();
+        }else if(s.k===1){                 /* base slab, seen edge-on */
+          ctx.globalAlpha=s.a*0.85; ctx.strokeStyle=s.c; ctx.lineWidth=s.w;
+          ctx.beginPath(); ctx.moveTo(s.x0,s.y1); ctx.lineTo(s.x1,s.y1); ctx.stroke();
+        }else if(s.k===2){                 /* hydrogen bonds */
+          ctx.globalAlpha=s.a*0.7; ctx.strokeStyle=pal.ai; ctx.lineWidth=0.8; ctx.setLineDash([1.2,1.6]);
+          for(k=0;k<s.n;k++){ var dy=(k-(s.n-1)/2)*1.7;
+            ctx.beginPath(); ctx.moveTo(s.x0,s.y1+dy); ctx.lineTo(s.x1,s.y1+dy); ctx.stroke(); }
+          ctx.setLineDash([]);
+        }else if(s.k===3){                 /* deoxyribose: small pentagon */
+          ctx.globalAlpha=s.a*(0.25+0.70*s.z); ctx.strokeStyle=pal.ai; ctx.lineWidth=1.1;
+          ctx.beginPath();
+          for(k=0;k<5;k++){ var an=s.rot+k*TAU/5;
+            ctx[k?'lineTo':'moveTo'](s.x1+Math.cos(an)*s.r, s.y1+Math.sin(an)*s.r*0.62); }
+          ctx.closePath(); ctx.stroke();
+        }else if(s.k===4){                 /* phosphate */
+          ctx.globalAlpha=s.a*(0.30+0.65*s.z); ctx.fillStyle=pal.ac;
+          ctx.beginPath(); ctx.arc(s.x1,s.y1,s.r,0,TAU); ctx.fill();
+        }else{                             /* phosphate-to-sugar link */
+          ctx.globalAlpha=s.a*(0.15+0.60*s.z); ctx.strokeStyle=pal.ai; ctx.lineWidth=s.w;
           ctx.beginPath(); ctx.moveTo(s.x0,s.y0); ctx.lineTo(s.x1,s.y1); ctx.stroke();
         }
       }
