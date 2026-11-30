@@ -122,7 +122,7 @@
   @media (max-width:560px){.area{grid-template-columns:1fr;gap:6px}.area .no{grid-row:auto;font-size:1.4rem}}
 
   .tool-intro{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:24px;font-size:.97rem;color:var(--muted)}
-  .tool-intro .pill{font-family:var(--f-mono);font-size:.88rem;color:var(--accent-ink);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+  .tool-intro .pill{font-family:var(--f-mono);font-size:.88rem;color:var(--accent-ink);background:var(--accent-soft);padding:3px 10px;border-radius:999px}.tool-intro a.pill:hover{text-decoration:none;box-shadow:inset 0 0 0 1px var(--accent)}
   .toolcats{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
   @media (max-width:820px){.toolcats{grid-template-columns:1fr}}
   .tcat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px 20px 16px;min-width:0}
@@ -413,7 +413,7 @@
       <div class="sec-head"><span class="sec-num">02</span>
         <div><h2><span class="en">Research tools</span><span class="ko">연구 도구</span></h2>
           <p class="sec-sub"><span class="en">Our prediction models are free to use on DeepGE, a unified web platform for CRISPR–Cas variants, base editors, and prime editors.</span><span class="ko">저희 예측 모델은 CRISPR–Cas 변이체·염기 교정·프라임 교정을 아우르는 통합 웹 플랫폼 DeepGE에서 무료로 사용할 수 있습니다.</span></p></div></div>
-      <div class="tool-intro"><span class="pill">deepcrispr.info</span></div>
+      <div class="tool-intro"><a class="pill" href="https://deepcrispr.info/workflows/DeepGE" target="_blank" rel="noopener">deepcrispr.info ↗</a></div>
       <div class="toolcats" id="toolGrid"></div>
     </section>
 
@@ -602,7 +602,7 @@
   <div class="wrap">
     <footer class="site">
       <span><span id="yr"></span> Kim Lab · Genome Editing Laboratory, Yonsei University College of Medicine</span>
-      <span class="mono">DeepGE · deepcrispr.info</span>
+      <a class="mono" href="https://deepcrispr.info/workflows/DeepGE" target="_blank" rel="noopener">DeepGE · deepcrispr.info</a>
     </footer>
   </div>
 </main>
